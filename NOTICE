@@ -1,0 +1,8 @@
+CzP minecraft-protocol
+Copyright (c) 2026 czp
+
+CzP（czp3009/minecraft-protocol）原作者版权保留。
+本构件基于上游同步提交 89c6611（Minecraft Java Edition 26.3，protocol 777）。
+CzP 使用 MIT License；完整版权与许可文本见 LICENSE / META-INF/LICENSE。
+本地发布坐标：org.pickaxe.tom.czp:protocol-client:26.3-pickaxe.1。
+本 NOTICE 不限制 MIT 许可允许的使用、复制、修改、合并、发布、分发、再许可或出售。

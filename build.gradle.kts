@@ -17,8 +17,9 @@ plugins {
     alias(libs.plugins.ktorfit) apply false
 }
 
-group = "com.hiczp"
-version = "0.0.1"
+// pickaxestom M5a：以我们自己的坐标发布与当前 Minecraft 同步的 CzP 构建；不发布 Maven Central。
+group = "org.pickaxe.tom.czp"
+version = "26.3-pickaxe.1"
 
 val nativeHost = HostManager.host
 
@@ -28,6 +29,42 @@ applyMinecraftTestFixtureServiceConvention(minecraftTestFixtures)
 subprojects {
     group = rootProject.group
     version = rootProject.version
+
+    pluginManager.apply("maven-publish")
+
+    // 所有 KMP / JVM 构件都保留 MIT 许可与 NOTICE；sources jar 由 Kotlin/JVM 发布链生成。
+    tasks.withType<org.gradle.api.tasks.bundling.Jar>().configureEach {
+        from(rootProject.file("LICENSE")) {
+            into("META-INF")
+            rename { "LICENSE" }
+        }
+        from(rootProject.file("NOTICE")) {
+            into("META-INF")
+            rename { "NOTICE" }
+        }
+    }
+
+    configure<org.gradle.api.publish.PublishingExtension> {
+        publications.withType<org.gradle.api.publish.maven.MavenPublication>().configureEach {
+            pom {
+                name.set(project.name)
+                description.set(project.description ?: "CzP MC 26.3 protocol library")
+                url.set("https://github.com/czp3009/minecraft-protocol")
+                licenses {
+                    license {
+                        name.set("MIT License")
+                        url.set("https://opensource.org/licenses/MIT")
+                        distribution.set("repo")
+                    }
+                }
+                scm {
+                    url.set("https://github.com/czp3009/minecraft-protocol")
+                    connection.set("scm:git:https://github.com/czp3009/minecraft-protocol.git")
+                    developerConnection.set("scm:git:https://github.com/czp3009/minecraft-protocol.git")
+                }
+            }
+        }
+    }
 
     tasks.withType<Test>().configureEach {
         systemProperty("kotlinx.coroutines.test.default_timeout", "2m")
